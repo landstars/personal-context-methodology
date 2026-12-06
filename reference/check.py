@@ -169,6 +169,20 @@ def check_root(root: Path, errors: list[str], warnings: list[str]) -> None:
                     errors.append(f"HOST-01: hosts/{p.name} 缺 {key}")
 
 
+def discover(roots: list[str]) -> list[Path]:
+    """展开根路径：自身是仓库则收，否则收其下含 AGENTS.md 的子目录。"""
+    out: list[Path] = []
+    for r in roots:
+        p = Path(r).resolve()
+        if not p.is_dir():
+            continue
+        if (p / "AGENTS.md").exists():
+            out.append(p)
+        else:
+            out.extend(q for q in sorted(p.iterdir()) if q.is_dir() and (q / "AGENTS.md").exists())
+    return out
+
+
 def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -177,33 +191,41 @@ def main() -> int:
         pass
     global RATIO
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", required=True)
+    ap.add_argument("--root", action="append", help="可重复；也可以是包含多个仓库的父目录")
     ap.add_argument("--ratio", type=float, default=RATIO)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
 
     RATIO = args.ratio
-
-    root = Path(args.root).resolve()
-    if not root.is_dir():
-        print(f"FAIL: root 不存在 {root}")
+    targets = discover(args.root or ["."])
+    if not targets:
+        print("FAIL: 未找到含 AGENTS.md 的仓库")
         return 1
 
-    errors: list[str] = []
-    warnings: list[str] = []
-    check_root(root, errors, warnings)
+    failed = 0
+    multi = len(targets) > 1
+    for root in targets:
+        errors: list[str] = []
+        warnings: list[str] = []
+        check_root(root, errors, warnings)
+        tag = f"{root.name}: " if multi else ""
+        if args.quiet:
+            print(f"{'FAIL' if errors else 'PASS'} {root.name}")
+        else:
+            print(f"ROOT={root}")
+        if warnings:
+            print("WARN:")
+            for w in warnings:
+                print(f" - {tag}{w}")
+        if errors:
+            failed += len(errors)
+            print("FAIL:" if not args.quiet else "FAIL:")
+            for e in errors:
+                print(f" - {tag}{e}")
 
     if not args.quiet:
-        print(f"ROOT={root}")
-        print(f"RATIO={RATIO} 首轮上限={FIRST_READ_MAX} 单文件上限={SINGLE_MAX}")
-    if warnings:
-        print("WARN:")
-        for w in warnings:
-            print(f" - {w}")
-    if errors:
-        print("FAIL:")
-        for e in errors:
-            print(f" - {e}")
+        print(f"RATIO={RATIO} 首轮上限={FIRST_READ_MAX} 单文件上限={SINGLE_MAX} 仓库数={len(targets)}")
+    if failed:
         return 1
     print("PASS: 预算 / 索引 / 提案 / 设备字段检查通过")
     return 0

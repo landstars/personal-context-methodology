@@ -19,6 +19,13 @@
 
 - 初始版本：`SPEC.md` 30 条规范、三档模板、`reference/check.py`、4 个一致性用例、CI 配置。
 
+## 0.3.0-draft（2026-12-07）
+
+- `check.py` 支持多根：`--root` 可重复，也可传包含多个仓库的父目录；多仓时错误前缀仓库名。
+- `init.py` 新增 `--interactive`：无参数时逐项询问目录、职业、角色、技术栈。
+- 新增 `README.en.md`；中英文顶部互链；README 加 CI 与 license 徽章。
+- 仓库设置 6 个 topics（agents / context-engineering / personal-knowledge-base / governance / token-budget / agents-md）。
+
 ## 0.2.0-beta（2026-12-07）
 
 - 状态从 draft 升为 beta：规范条款冻结编号，允许新增但不再重排。

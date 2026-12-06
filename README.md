@@ -1,5 +1,10 @@
 # Personal Context Methodology (PCM)
 
+[![ci](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml/badge.svg)](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+中文 · [English](README.en.md)
+
 > 状态：**v0.2.0-beta**。本地验证完成，CI 在 ubuntu 与 windows 双平台通过；尚未经过外部用户试用。
 > 一句话：给「多设备 + 多 Agent」用户的个人上下文治理层——**预算、单写者、审批、可审计**。
 
@@ -51,6 +56,8 @@
 ## 5. Quickstart（Lite，约 10 分钟）
 
 ```bash
+python reference/init.py --interactive        # 逐项问答
+# 或一步到位：
 python reference/init.py --target ./my-profile \
   --name "你的职业" --role "你的角色" --stack "工具A,工具B,工具C"
 # 然后替换 init 列出的占位符（身份、城市、不要项）
@@ -95,6 +102,7 @@ personal-context-methodology/
 
 ```bash
 python reference/check.py --root templates/lite       # 应 PASS
+python reference/check.py --root ./repos              # 父目录下多个仓库一起查
 python conformance/run.py                             # 9 个用例（3 正例 + 6 反例）
 ```
 

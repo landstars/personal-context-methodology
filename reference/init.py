@@ -62,12 +62,31 @@ def remaining_placeholders(dst: Path) -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", required=True)
+    ap.add_argument("--target", default="")
+    ap.add_argument("--interactive", action="store_true", help="逐项询问目标目录与身份字段")
     ap.add_argument("--name", default="")
     ap.add_argument("--role", default="")
     ap.add_argument("--stack", default="", help="逗号分隔，最多 3 个")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
+
+    if args.interactive or (not args.target and sys.stdin.isatty()):
+        def ask(prompt: str, default: str = "") -> str:
+            tip = f"（默认 {default}）" if default else ""
+            try:
+                v = input(f"{prompt}{tip}: ").strip()
+            except EOFError:
+                v = ""
+            return v or default
+
+        args.target = ask("目标目录", args.target or "./my-profile")
+        args.name = args.name or ask("职业（如：后端工程师）", "")
+        args.role = args.role or ask("角色（如：技术负责人）", "")
+        args.stack = args.stack or ask("技术栈，逗号分隔（最多 3 个）", "")
+
+    if not args.target:
+        print("FAIL: 需要 --target，或加 --interactive 进入问答")
+        return 1
 
     dst = Path(args.target).resolve()
     if dst.exists() and any(dst.iterdir()) and not args.force:
