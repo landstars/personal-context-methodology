@@ -1,5 +1,9 @@
 # 变更日志
 
+## 未发布
+
+- 新增 `rfcs/0002-boundary-clauses.md`：重定向页预算、遗留批准豁免、路径条款收窄、估算缓冲（状态 proposed）。
+
 ## 0.1.1-draft（2026-12-07）
 
 - 新增 `reference/init.py`：一条命令生成 Lite 仓库并自检。
