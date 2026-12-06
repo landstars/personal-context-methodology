@@ -170,6 +170,11 @@ def check_root(root: Path, errors: list[str], warnings: list[str]) -> None:
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     global RATIO
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)

@@ -26,6 +26,11 @@ CASES = [
 
 
 def main() -> int:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
     failures = 0
     for name, want_code, want_text in CASES:
         case = ROOT / "cases" / name
