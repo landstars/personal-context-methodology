@@ -8,6 +8,8 @@
 | `bad-budget` | FAIL `BUD-03` | 单文件预算 | 声明 10 token，正文远超 |
 | `bad-index` | FAIL `RTE-02` | 索引完整性 | `02-协作.md` 存在但未入索引 |
 | `bad-duplicate-id` | FAIL `APR-06` | 提案 ID 唯一 | 两条提案同号 |
+| `bad-first-read` | FAIL `BUD-02` | 首轮预算 | 核心文件过大，首轮 4,108 token |
+| `bad-host` | FAIL `HOST-01` | 设备字段 | 缺 `owner` |
 
 运行：
 

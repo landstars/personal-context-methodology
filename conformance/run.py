@@ -15,6 +15,8 @@ CASES = [
     ("bad-budget", 1, "BUD-03"),
     ("bad-index", 1, "RTE-02"),
     ("bad-duplicate-id", 1, "APR-06"),
+    ("bad-first-read", 1, "BUD-02"),
+    ("bad-host", 1, "HOST-01"),
 ]
 
 

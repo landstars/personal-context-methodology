@@ -45,13 +45,13 @@
 ## 5. Quickstart（Lite，约 10 分钟）
 
 ```bash
-cp -r templates/lite my-profile
-cd my-profile
-# 1) 改 AGENTS.md：填身份与硬规则（保留加载规则）
-# 2) 改 profile/INDEX.md：每条一行，写清触发词与预算
-# 3) 写 profile/01-我是谁.md：身份、技术栈、协作偏好
-python ../reference/check.py --root .
+python reference/init.py --target ./my-profile \
+  --name "你的职业" --role "你的角色" --stack "工具A,工具B,工具C"
+# 然后替换 init 列出的占位符（身份、城市、不要项）
+python reference/check.py --root ./my-profile
 ```
+
+不跑脚本也可以：`cp -r templates/lite my-profile`，手动改 `AGENTS.md`、`profile/INDEX.md`、`profile/01-我是谁.md`。
 
 检查通过即可用。要接第二个 Agent，升 Standard；要可审计的写入链，升 Regulated。
 
@@ -65,12 +65,16 @@ personal-context-methodology/
 │  ├─ RATIONALE.md         # 为什么这样设计、取舍、被否方案
 │  ├─ FAILURES.md          # 真实失败目录（脱敏），每条对应新增条款
 │  ├─ THREAT-MODEL.md      # 能防什么、不能防什么
-│  └─ COMPARISON.md        # 与 AGENTS.md / agentsync / Mem0 / Letta 的边界
+│  ├─ COMPARISON.md        # 与 AGENTS.md / agentsync / Mem0 / Letta 的边界
+│  ├─ MIGRATION.md         # 从单文件迁移的六步与反模式
+│  ├─ VALIDATION.md        # 自检与一致性用例结果
+│  └─ CASE-STUDY.md        # 一次真实迁移的指标与缺口
 ├─ templates/
 │  ├─ lite/                # 入口 + 索引 + 身份
 │  ├─ standard/            # 加 hosts / agents / inbox
 │  └─ regulated/           # 加租约 / 审批 / 哈希
 ├─ reference/
+│  ├─ init.py              # 初始化 Lite 仓库
 │  └─ check.py             # 一致性检查（仅标准库）
 ├─ conformance/
 │  ├─ cases/               # 正例与反例仓库
@@ -84,7 +88,7 @@ personal-context-methodology/
 
 ```bash
 python reference/check.py --root templates/lite       # 应 PASS
-python conformance/run.py                             # 全部用例
+python conformance/run.py                             # 6 个用例（1 正例 + 5 反例）
 ```
 
 对照表见 `SPEC.md` 附录 A：哪些条款可自动检查，哪些必须人工评审。
@@ -100,6 +104,7 @@ python conformance/run.py                             # 全部用例
 ## 9. 路线
 
 - v0.1（当前）：规范草案 + 三档模板 + 一致性检查 + 正反例。
+- v0.1.1（当前）：`init.py`、迁移指南、6 个用例、真实案例研究。
 - v0.2：`reference/init.py` 一键初始化；跨平台 CI；迁移指南（从单文件 `CLAUDE.md` / `AGENTS.md`）。
 - v0.3：真实案例测量（首轮 token 前后对比、提案闭环耗时）；外部评审后的规范修订。
 
