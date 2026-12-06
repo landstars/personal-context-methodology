@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -27,6 +29,14 @@ def main() -> int:
     failures = 0
     for name, want_code, want_text in CASES:
         case = ROOT / "cases" / name
+        tmp = None
+        if (case / "inbox" / "approvals").exists():
+            tmp = Path(tempfile.mkdtemp())
+            shutil.copytree(case, tmp / "repo")
+            subprocess.run(["git", "-C", str(tmp / "repo"), "init", "-q"], check=False)
+            subprocess.run(["git", "-C", str(tmp / "repo"), "add", "-A"], check=False)
+            subprocess.run(["git", "-C", str(tmp / "repo"), "commit", "-qm", "fixture"], check=False)
+            case = tmp / "repo"
         r = subprocess.run(
             [sys.executable, str(CHECK), "--root", str(case), "--quiet"],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
@@ -39,6 +49,8 @@ def main() -> int:
         if not ok:
             failures += 1
             print((r.stdout or r.stderr).strip()[:400])
+        if tmp is not None:
+            shutil.rmtree(tmp, ignore_errors=True)
     print(f"\n{len(CASES) - failures}/{len(CASES)} 用例通过")
     return 1 if failures else 0
 
