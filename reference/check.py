@@ -70,6 +70,12 @@ def check_root(root: Path, errors: list[str], warnings: list[str]) -> None:
         text = read(p)
         tok = est_tokens(text)
         fm = frontmatter(text)
+        if fm.get("load") == "redirect":
+            if "budget_tokens" in fm:
+                errors.append(f"BUD-06: {p.name} 为 redirect，不应声明 budget_tokens")
+            if tok > 300:
+                errors.append(f"RTE-05: {p.name} {tok} token > 300（redirect 上限）")
+            continue
         if p.name != "00-压缩版.md":
             if "budget_tokens" not in fm:
                 errors.append(f"BUD-01: {p.name} 缺 budget_tokens")
@@ -90,6 +96,8 @@ def check_root(root: Path, errors: list[str], warnings: list[str]) -> None:
     first = a_tok + i_tok + core_tok
     if first > FIRST_READ_MAX:
         errors.append(f"BUD-02: 首轮 {first} token > {FIRST_READ_MAX}")
+    elif first > 3800:
+        warnings.append(f"BUD-07: 首轮 {first} token 已进入 3,800–4,000 缓冲带")
 
     # RTE-02 索引完整性：只取表格行，避免正文里的文件名被误判
     listed: set[str] = set()

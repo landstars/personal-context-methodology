@@ -21,8 +21,13 @@ PASS: 预算 / 索引 / 提案 / 设备字段检查通过
 | bad-budget | FAIL `BUD-03` | FAIL `BUD-03` | ✅ |
 | bad-index | FAIL `RTE-02` | FAIL `RTE-02` | ✅ |
 | bad-duplicate-id | FAIL `APR-06` | FAIL `APR-06` | ✅ |
+| bad-first-read | FAIL `BUD-02` | FAIL `BUD-02` | ✅ |
+| bad-host | FAIL `HOST-01` | FAIL `HOST-01` | ✅ |
+| good-redirect | PASS | PASS | ✅ |
+| bad-redirect | FAIL `RTE-05` | FAIL `RTE-05` | ✅ |
+| legacy-approval | PASS | PASS | ✅ |
 
-4/4 通过。反例都能命中预期条款，说明检查器不是“永远 PASS”的装饰。
+9/9 通过。反例都能命中预期条款，说明检查器不是“永远 PASS”的装饰。
 
 ## 3. 对真实档案的试跑（只读）
 

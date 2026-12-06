@@ -1,8 +1,11 @@
 # 变更日志
 
-## 未发布
+## 0.2.0-draft（2026-12-07）
 
-- 新增 `rfcs/0002-boundary-clauses.md`：重定向页预算、遗留批准豁免、路径条款收窄、估算缓冲（状态 proposed）。
+- RFC-0002 接受并实施：新增 BUD-06、BUD-07、RTE-05，修订 APR-03（legacy 豁免）与 POR-01（只约束核心层）。
+- `reference/check.py`：支持 `load: redirect` 的 300 token 上限、3,800–4,000 缓冲 warning、`legacy: true` 哈希豁免。
+- 一致性用例 6→9：新增 `good-redirect`、`bad-redirect`、`legacy-approval`。
+- `docs/CASE-STUDY.md` 补 RFC 处置说明。
 
 ## 0.1.1-draft（2026-12-07）
 

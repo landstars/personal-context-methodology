@@ -33,6 +33,8 @@
 - **BUD-03** 任意单文件 MUST ≤ 5,000 token。
 - **BUD-04** 超出预算 MUST 判定为失败；MUST NOT 只给警告后继续。
 - **BUD-05** 预算变更 MUST 记入变更日志，并写明理由与前后数值。
+- **BUD-06** 标记 `load: redirect` 的文件 MUST NOT 声明 `budget_tokens`；检查器 MUST 以 300 token 为上限替代。
+- **BUD-07** 仓库 MUST 声明 token 估算口径（字符/token 比值或分词器）；首轮落在 3,800–4,000 区间时 SHOULD 给出 warning。
 
 ## 3. 路由（RTE）
 
@@ -40,6 +42,7 @@
 - **RTE-02** 索引 MUST 列出每个可加载文件的：一句话、触发词、加载方式、预算、更新时间。
 - **RTE-03** 任务 MUST 按触发词选择文件；SHOULD 一次只加载 1 个专题文件。
 - **RTE-04** 索引 MUST NOT 成为第二份正文；每行 SHOULD ≤ 40 字。
+- **RTE-05** 标记 `load: redirect` 的文件 MUST 只包含指向新位置的指针，MUST ≤300 token，且 MUST NOT 计入首轮加载。
 
 ## 4. 角色与写入（ROL）
 
@@ -54,6 +57,7 @@
 - **APR-01** 审批 MUST 分级（建议 L0 自动 / L1 报备 / L2 逐条 / L3 双人），并写明每级谁批。
 - **APR-02** L2 及以上 MUST 有唯一批准号；批准号 MUST 一次性、MUST 可过期。
 - **APR-03** 批准 MUST 绑定内容：记录 `commit` 与 `patch_sha256`，缺一视为未批准。
+  例外：2026-12-07 之前的记录 MAY 标 `legacy: true` 并写 `legacy_reason`；豁免记录 MUST NOT 被引用为先例，新批准 MUST 绑定哈希。
 - **APR-04** 秘书 MUST NOT 自批、MUST NOT 自行延长租约。
 - **APR-05** 提案 MUST 含：事实、证据、目标、影响、回滚；缺证据的提案 MUST 退回。
 - **APR-06** 提案 ID MUST 全局唯一；重复 ID MUST 判定为失败。
@@ -70,7 +74,7 @@
 - **HOST-01** 每台设备 MUST 有一个设备文件，含 `host_id`、主机名、别名、路径、已登记 Agent。
 - **HOST-02** 设备相关的绝对路径、工具安装位置 MUST 只写在设备文件中，MUST NOT 进核心层。
 - **HOST-03** `host_id` MUST 不可变；主机名变化 MUST 通过 `aliases` 兼容。
-- **POR-01** 核心层与专题层 MUST NOT 含设备绝对路径。
+- **POR-01** `load: always` 的核心文件 MUST NOT 含设备绝对路径；专题层 MAY 引用路径作为证据，但 SHOULD 标注“设备相关”并 SHOULD 将设备事实放入 `hosts/`。
 - **POR-02** 模板 MUST 使用占位符；首次使用前 MUST 替换。
 
 ## 8. 合规档位
@@ -92,7 +96,10 @@
 | RTE-01 | 入口预算 | ✅ | 入口 ≤ 2,000 |
 | RTE-02 | 索引完整性 | ✅ | 每个 profile 文件须被索引 |
 | RTE-03 | 一次一个 | ❌ | 依赖会话行为，人工评审 |
-| APR-03 | 哈希绑定 | ✅（有 git 时） | 重算 `git show --format= --patch` 的 SHA-256 |
+| BUD-06 | 重定向豁免 | ✅ | `load: redirect` 免预算，改为 300 token 上限 |
+| BUD-07 | 估算口径 | ⚠️ | 3,800–4,000 区间给 warning |
+| RTE-05 | 重定向指针 | ✅ | `load: redirect` ≤300 token 且只含指针 |
+| APR-03 | 哈希绑定 | ✅（有 git 时） | 重算 `git show --format= --patch` 的 SHA-256；`legacy: true` 且无哈希则跳过 |
 | APR-06 | ID 唯一 | ✅ | 扫描收件箱 frontmatter |
 | HOST-01 | 设备文件 | ✅ | 必需字段存在 |
 | HOST-03 | 别名兼容 | ✅ | 主机名变更须在 aliases |

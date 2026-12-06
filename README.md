@@ -88,7 +88,7 @@ personal-context-methodology/
 
 ```bash
 python reference/check.py --root templates/lite       # 应 PASS
-python conformance/run.py                             # 6 个用例（1 正例 + 5 反例）
+python conformance/run.py                             # 9 个用例（3 正例 + 6 反例）
 ```
 
 对照表见 `SPEC.md` 附录 A：哪些条款可自动检查，哪些必须人工评审。

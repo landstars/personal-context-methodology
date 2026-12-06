@@ -17,6 +17,9 @@ CASES = [
     ("bad-duplicate-id", 1, "APR-06"),
     ("bad-first-read", 1, "BUD-02"),
     ("bad-host", 1, "HOST-01"),
+    ("good-redirect", 0, None),
+    ("bad-redirect", 1, "RTE-05"),
+    ("legacy-approval", 0, None),
 ]
 
 
