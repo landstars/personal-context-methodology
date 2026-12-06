@@ -1,6 +1,6 @@
 # Personal Context Methodology (PCM)
 
-> 状态：**v0.1-draft，本地验证中，未发布。**
+> 状态：**v0.2.0-beta**。本地验证完成，CI 在 ubuntu 与 windows 双平台通过；尚未经过外部用户试用。
 > 一句话：给「多设备 + 多 Agent」用户的个人上下文治理层——**预算、单写者、审批、可审计**。
 
 ## 1. 它解决什么问题
@@ -11,6 +11,12 @@
 2. **经验不继承**：踩过的坑留在聊天记录里，下次换工具就丢。
 3. **上下文被历史吃掉**：档案越长，首轮读取越贵，真正干活的空间越小。
 4. **多写者失控**：多个 Agent 同时改同一批文件，冲突、重复、越权都难追溯。
+
+## 1.1 beta 范围
+
+- 稳定：`SPEC.md` 条款编号、三档模板结构、`check.py` 的检查语义。
+- 可能变：新增条款、`init.py` 的参数、文档措辞。
+- 未验证：Linux/macOS 的日常使用（CI 仅覆盖检查脚本）、大体量档案（>1 MB）、多人同时写入。
 
 ## 2. 它是什么 / 不是什么
 
@@ -68,7 +74,8 @@ personal-context-methodology/
 │  ├─ COMPARISON.md        # 与 AGENTS.md / agentsync / Mem0 / Letta 的边界
 │  ├─ MIGRATION.md         # 从单文件迁移的六步与反模式
 │  ├─ VALIDATION.md        # 自检与一致性用例结果
-│  └─ CASE-STUDY.md        # 一次真实迁移的指标与缺口
+│  ├─ CASE-STUDY.md        # 一次真实迁移的指标与缺口
+│  └─ EXAMPLES.md          # 虚构画像的完整目录与文件样例
 ├─ templates/
 │  ├─ lite/                # 入口 + 索引 + 身份
 │  ├─ standard/            # 加 hosts / agents / inbox
