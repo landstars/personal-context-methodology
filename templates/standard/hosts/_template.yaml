@@ -1,0 +1,16 @@
+# 设备清单模板：复制为 hosts/<host_id>.yaml
+# 只记设备事实，不记密码、Token、私钥。
+host_id: <site>-<class>-<index>      # 例：home-desktop-0、work-laptop-0
+hostname: <HOSTNAME>                 # 实际主机名，Windows ≤15 字符
+aliases: []                          # 曾用名，host_id 不变
+site: <home|work|lab|travel>
+class: <desktop|laptop|nas|gpu|vm>
+owner: <用户名>
+os: <Windows 11 / Ubuntu 24.04 / ...>
+status: <active|planned|retired>
+repos:
+  profile: <正本克隆路径>
+  projects: <项目库路径>
+agents:
+  - <tool>@<host_id>
+notes: <一句话说明用途>

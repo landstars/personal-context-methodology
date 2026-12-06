@@ -1,0 +1,20 @@
+# Agent 权限模板：复制为 agents/<tool>@<host_id>.yaml
+agent_id: <tool>@<host_id>
+host_id: <host_id>
+role: reader                  # reader | proposer | deputy | secretary
+status: probation             # planned | probation | active | retired
+tasks_done: 0
+lease_until: ""               # 仅 secretary 需要
+read: scoped                  # all | scoped
+write_inbox: true
+write_canonical: false        # 非秘书必须 false
+can_approve_self: false
+can_change_own_lease: false
+scope:
+  - profile/
+  - inbox/
+  - hosts/
+adapter: adapters/<tool>.md
+budget_tokens: 8000
+updated: <YYYY-MM-DD>
+notes: <观察期、升级条件>
