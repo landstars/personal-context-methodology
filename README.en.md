@@ -5,7 +5,7 @@
 
 [中文](README.md) · English
 
-> Status: **v0.2.0-beta**. Locally validated; CI passes on ubuntu and windows. No external users yet.
+> Status: **v0.3.0-draft** (main); latest release **v0.2.0-beta**. CI passes on ubuntu and windows. No external users yet.
 > One line: a governance layer for personal context across devices and agents — **budgets, single writer, approvals, auditability**.
 
 ## 1. The problem
