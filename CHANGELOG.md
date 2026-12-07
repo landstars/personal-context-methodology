@@ -32,3 +32,11 @@
 - 新增 `docs/EXAMPLES.md`：一个虚构画像的 Lite + Standard 目录与文件样例。
 - 许可作者占位已填；仓库以私有 beta 形式发布。
 - 已知边界：外部用户未试用；CI 仅验证检查脚本，不覆盖真实日常使用。
+
+## 0.3.0-draft 维护（2026-12-07）
+
+- 版本引用对齐：`SPEC.md`、`reference/check.py`、`docs/VALIDATION.md` 统一为 v0.3.0-draft。
+- README 中英文路线图更新：v0.2.0-beta 已发布，v0.3.0-draft 为当前主线。
+- `conformance/README.md` 补齐 `good-redirect` / `bad-redirect` / `legacy-approval` 三个用例。
+- `check.py` 与 `conformance/run.py` 调用 `git` 时关闭 `core.autocrlf`，消除 Windows 用例的换行警告。
+- 复跑：一致性用例 9/9；Lite 模板与 `init.py` 生成仓库均通过自检；多根检查按预期输出 2 个仓库。

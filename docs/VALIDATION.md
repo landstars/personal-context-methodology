@@ -1,4 +1,4 @@
-# 验证记录（v0.1-draft）
+# 验证记录（v0.3.0-draft）
 
 日期：2026-12-07（本地，Windows）
 对象：本仓库 `templates/lite`、`conformance/cases/*`，以及一套真实运行中的个人档案仓库（只读）。
@@ -41,7 +41,7 @@ PASS: 预算 / 索引 / 提案 / 设备字段检查通过
 - 说明**预算声明会随内容变化而失真**，需要例行检查；
 - 也说明真实系统的结构已经接近本规范，差距不在架构，在细节维护。
 
-未修改那套档案；记录为后续修正项。
+本仓库未修改那套档案；修正发生在档案仓库，本仓库只记录结果。
 
 ## 4. 覆盖范围
 
@@ -51,10 +51,18 @@ PASS: 预算 / 索引 / 提案 / 设备字段检查通过
 ## 5. 结论
 
 - 方法论的核心主张（预算可执行、索引可校验、写入可追溯）**可以被脚本验证**。
-- v0.1 足以用于小范围试用；发布前还需：`init.py`、跨平台 CI 实测、迁移指南、外部评审。
+- v0.3.0-draft 已具备可执行的检查与 9 个一致性用例；发布前仍需外部评审与真实场景测量。
 
 ## 6. 已知问题
 
 1. `check.py` 的 token 估算用 `字符/1.6`，对英文与代码偏低；使用 `--ratio` 可调。
 2. 索引检查只覆盖 `profile/*.md`，不含 `hosts/`、`agents/`。
 3. 批准哈希校验依赖 `git`，无仓库时自动跳过。
+
+## 7. 2026-12-07 维护复跑（台式·tzxst）
+
+- `python conformance/run.py`：9/9 通过（Windows，Python 3.13）。
+- `python reference/check.py --root templates/lite`：PASS。
+- `python reference/check.py --root templates/lite --root conformance/cases/good-lite`：按仓库名分别输出，仓库数=2。
+- `python reference/init.py --target <临时目录> --name ... --role ... --stack ...`：生成 Lite 仓库并通过自检，剩余占位符由 init 清单列出。
+- `check.py` 与 `conformance/run.py` 调用 `git` 时关闭 `core.autocrlf`，Windows 下不再输出换行警告。

@@ -38,9 +38,9 @@ def main() -> int:
         if (case / "inbox" / "approvals").exists():
             tmp = Path(tempfile.mkdtemp())
             shutil.copytree(case, tmp / "repo")
-            subprocess.run(["git", "-C", str(tmp / "repo"), "init", "-q"], check=False)
-            subprocess.run(["git", "-C", str(tmp / "repo"), "add", "-A"], check=False)
-            subprocess.run(["git", "-C", str(tmp / "repo"), "commit", "-qm", "fixture"], check=False)
+            subprocess.run(["git", "-C", str(tmp / "repo"), "-c", "core.autocrlf=false", "init", "-q"], check=False)
+            subprocess.run(["git", "-C", str(tmp / "repo"), "-c", "core.autocrlf=false", "add", "-A"], check=False)
+            subprocess.run(["git", "-C", str(tmp / "repo"), "-c", "core.autocrlf=false", "commit", "-qm", "fixture"], check=False)
             case = tmp / "repo"
         r = subprocess.run(
             [sys.executable, str(CHECK), "--root", str(case), "--quiet"],

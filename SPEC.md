@@ -1,4 +1,4 @@
-# SPEC：Personal Context Methodology v0.1-draft
+# SPEC：Personal Context Methodology v0.3.0-draft
 
 > 规范性文档。措辞按 RFC 2119：**MUST** = 必须，**SHOULD** = 建议，**MAY** = 可选。
 > 条款编号用于讨论与一致性检查；变更须走 `rfcs/`。

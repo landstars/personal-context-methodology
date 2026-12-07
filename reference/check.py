@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""PCM 一致性检查器 v0.1-draft（仅标准库）。
+"""PCM 一致性检查器 v0.3.0-draft（仅标准库）。
 
 用法：
   python reference/check.py --root templates/lite
+  python reference/check.py --root repo-a --root repo-b
   python reference/check.py --root . --ratio 1.6 --quiet
 
 检查项对应 SPEC 附录 A 中可机器判定的条款。
@@ -149,7 +150,7 @@ def check_root(root: Path, errors: list[str], warnings: list[str]) -> None:
                     errors.append(f"APR-03: approvals/{p.name} commit 与 patch_sha256 必须成对")
                     continue
                 r = subprocess.run(
-                    ["git", "-C", str(root), "show", "--format=", "--patch", "--no-color", mc.group(1)],
+                    ["git", "-C", str(root), "-c", "core.autocrlf=false", "show", "--format=", "--patch", "--no-color", mc.group(1)],
                     capture_output=True,
                 )
                 if r.returncode != 0:

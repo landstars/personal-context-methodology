@@ -10,6 +10,9 @@
 | `bad-duplicate-id` | FAIL `APR-06` | 提案 ID 唯一 | 两条提案同号 |
 | `bad-first-read` | FAIL `BUD-02` | 首轮预算 | 核心文件过大，首轮 4,108 token |
 | `bad-host` | FAIL `HOST-01` | 设备字段 | 缺 `owner` |
+| `good-redirect` | PASS | `BUD-06` / `RTE-05` | `load: redirect` 指针页 ≤300 token |
+| `bad-redirect` | FAIL `RTE-05` | 重定向上限 | 指针页超过 300 token |
+| `legacy-approval` | PASS | `APR-03` | 2026-12-07 前批准记录标 `legacy: true` 豁免哈希 |
 
 运行：
 

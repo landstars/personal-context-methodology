@@ -95,9 +95,9 @@ python conformance/run.py                         # 9 fixtures
 
 ## 9. Roadmap
 
-- v0.2 (current): spec, three tiers, checker, 9 fixtures, CI.
-- v0.3 (in progress): multi-root checking, interactive init, English docs.
-- v0.4: migration tooling, measured case studies, external review.
+- v0.2.0-beta (released): frozen clause IDs, three tiers, checker, 9 fixtures, CI, migration guide, case study.
+- v0.3.0-draft (current): multi-root checking, interactive init, English README; no external trial yet.
+- Next: measured case studies (first-read tokens, proposal cycle time), spec revision after external review.
 
 ## 10. License
 
