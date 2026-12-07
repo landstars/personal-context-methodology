@@ -40,3 +40,11 @@
 - `conformance/README.md` 补齐 `good-redirect` / `bad-redirect` / `legacy-approval` 三个用例。
 - `check.py` 与 `conformance/run.py` 调用 `git` 时关闭 `core.autocrlf`，消除 Windows 用例的换行警告。
 - 复跑：一致性用例 9/9；Lite 模板与 `init.py` 生成仓库均通过自检；多根检查按预期输出 2 个仓库。
+
+## 0.3.0-beta（2026-12-07）
+
+- 版本升 beta：条款编号不变；`VERSION`、README、SPEC、检查器与验证记录同步。
+- 新增 `SPEC.en.md`：英文规范与中文版 53 个条款/检查码编号逐条一致。
+- 新增 `docs/screenshots/social-preview.png`（1280×640）与 `docs/release-notes/v0.3.0-beta.md`。
+- 新增 tag 触发的 Release 工作流：按 tag 名读取对应 release notes，`-` 后缀自动标记 prerelease。
+- 复跑：一致性用例 9/9；Lite 模板与 `init.py` 生成仓库自检通过。

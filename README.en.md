@@ -3,10 +3,12 @@
 [![ci](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml/badge.svg)](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-[中文](README.md) · English
+[中文](README.md) · English · [SPEC](SPEC.md) · [SPEC (EN)](SPEC.en.md)
 
-> Status: **v0.3.0-draft** (main); latest release **v0.2.0-beta**. CI passes on ubuntu and windows. No external users yet.
+> Status: **v0.3.0-beta** (released); previous release **v0.2.0-beta**. CI covers ubuntu and windows. No external users yet.
 > One line: a governance layer for personal context across devices and agents — **budgets, single writer, approvals, auditability**.
+
+![PCM social preview](docs/screenshots/social-preview.png)
 
 ## 1. The problem
 
@@ -96,7 +98,7 @@ python conformance/run.py                         # 9 fixtures
 ## 9. Roadmap
 
 - v0.2.0-beta (released): frozen clause IDs, three tiers, checker, 9 fixtures, CI, migration guide, case study.
-- v0.3.0-draft (current): multi-root checking, interactive init, English README; no external trial yet.
+- v0.3.0-beta (released): multi-root checking, interactive init, bilingual README and SPEC; no external trial yet.
 - Next: measured case studies (first-read tokens, proposal cycle time), spec revision after external review.
 
 ## 10. License

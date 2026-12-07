@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PCM 一致性检查器 v0.3.0-draft（仅标准库）。
+"""PCM 一致性检查器 v0.3.0-beta（仅标准库）。
 
 用法：
   python reference/check.py --root templates/lite

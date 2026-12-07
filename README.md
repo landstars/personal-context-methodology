@@ -3,10 +3,12 @@
 [![ci](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml/badge.svg)](https://github.com/landstars/personal-context-methodology/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-中文 · [English](README.en.md)
+中文 · [English](README.en.md) · [SPEC](SPEC.md) · [SPEC (EN)](SPEC.en.md)
 
-> 状态：**v0.3.0-draft**（主线）；最近发布 **v0.2.0-beta**。CI 在 ubuntu 与 windows 通过；尚未经过外部用户试用。
+> 状态：**v0.3.0-beta**（已发布）；上一版 **v0.2.0-beta**。CI 配置覆盖 ubuntu 与 windows；尚未经过外部用户试用。
 > 一句话：给「多设备 + 多 Agent」用户的个人上下文治理层——**预算、单写者、审批、可审计**。
+
+![PCM 社交预览](docs/screenshots/social-preview.png)
 
 ## 1. 它解决什么问题
 
@@ -82,7 +84,9 @@ personal-context-methodology/
 │  ├─ MIGRATION.md         # 从单文件迁移的六步与反模式
 │  ├─ VALIDATION.md        # 自检与一致性用例结果
 │  ├─ CASE-STUDY.md        # 一次真实迁移的指标与缺口
-│  └─ EXAMPLES.md          # 虚构画像的完整目录与文件样例
+│  ├─ EXAMPLES.md          # 虚构画像的完整目录与文件样例
+│  ├─ release-notes/       # 按 tag 命名的 Release 正文
+│  └─ screenshots/         # 社交预览图（1280×640）
 ├─ templates/
 │  ├─ lite/                # 入口 + 索引 + 身份
 │  ├─ standard/            # 加 hosts / agents / inbox
@@ -119,7 +123,7 @@ python conformance/run.py                             # 9 个用例（3 正例 +
 ## 9. 路线
 
 - v0.2.0-beta（已发布）：条款编号冻结、三档模板、一致性检查、迁移指南、真实案例。
-- v0.3.0-draft（当前主线）：多根检查、交互式 `init.py`、英文 README；尚未外部试用。
+- v0.3.0-beta（当前发布）：多根检查、交互式 `init.py`、中英文 README 与 SPEC；尚未外部试用。
 - 下一步：真实场景测量（首轮 token 前后对比、提案闭环耗时）、外部评审后的规范修订。
 
 ## 10. 许可
