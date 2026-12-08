@@ -102,8 +102,8 @@ Estimation rule: tokens ≈ characters / 1.6 (Chinese-dominant text). An impleme
 | RTE-05 | Redirect pointer | ✅ | `load: redirect` ≤ 300 tokens and pointer-only |
 | APR-03 | Hash binding | ✅ (with git) | Recompute SHA-256 of `git show --format= --patch`; skip when `legacy: true` and no hash is present |
 | APR-06 | ID uniqueness | ✅ | Scan inbox frontmatter |
-| HOST-01 | Device file | ✅ | Required fields present |
-| HOST-03 | Alias compatibility | ✅ | Hostname change must appear in `aliases` |
+| HOST-01 | Device file | ✅ (partial) | Checker verifies `host_id`, `hostname`, `owner`, `status`; `aliases`, paths and registered agents need human review |
+| HOST-03 | Alias compatibility | ❌ | Requires hostname-change history; checker does not infer changes—verify `aliases` manually |
 | LAY-01..04 | Layering | ❌ | Structural judgement; human review |
 | ROL-01..05 | Roles | ❌ | Requires reading manifests and records |
 | MNT-01..04 | Maintenance | ❌ | Cadence and records; human review |

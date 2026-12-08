@@ -48,3 +48,10 @@
 - 新增 `docs/screenshots/social-preview.png`（1280×640）与 `docs/release-notes/v0.3.0-beta.md`。
 - 新增 tag 触发的 Release 工作流：按 tag 名读取对应 release notes，`-` 后缀自动标记 prerelease。
 - 复跑：一致性用例 9/9；Lite 模板与 `init.py` 生成仓库自检通过。
+
+## 0.3.0-beta 维护（2026-12-08）
+
+- 接管复核：本地与远端同步、工作区干净、无开放 issue / PR；一致性用例 9/9、Lite 模板自检 PASS。
+- 修正 SPEC 中英文附录 A：HOST-01 标注为部分自动（仅校验 `host_id` / `hostname` / `owner` / `status`），HOST-03 由自动改为人工评审；条款编号与检查语义不变。
+- `docs/VALIDATION.md` 追加已知边界与复核记录；`reference/init.py` 用法补 `--interactive`。
+- 剩余人工事项：GitHub 社交预览图需手动上传（见 `docs/release-notes/v0.3.0-beta.md`）。

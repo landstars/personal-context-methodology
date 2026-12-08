@@ -2,6 +2,7 @@
 """初始化一个 Lite 档个人上下文仓库（仅标准库）。
 
 用法：
+  python reference/init.py --interactive       # 逐项问答
   python reference/init.py --target ./my-profile
   python reference/init.py --target ./my-profile --name "后端工程师" --role "技术负责人" --stack "Go,PostgreSQL,Redis"
   python reference/init.py --target ./my-profile --force   # 覆盖非空目录（谨慎）

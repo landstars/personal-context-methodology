@@ -102,8 +102,8 @@
 | RTE-05 | 重定向指针 | ✅ | `load: redirect` ≤300 token 且只含指针 |
 | APR-03 | 哈希绑定 | ✅（有 git 时） | 重算 `git show --format= --patch` 的 SHA-256；`legacy: true` 且无哈希则跳过 |
 | APR-06 | ID 唯一 | ✅ | 扫描收件箱 frontmatter |
-| HOST-01 | 设备文件 | ✅ | 必需字段存在 |
-| HOST-03 | 别名兼容 | ✅ | 主机名变更须在 aliases |
+| HOST-01 | 设备文件 | ✅（部分） | 当前校验 `host_id`、`hostname`、`owner`、`status`；`aliases`、路径、已登记 Agent 需人工评审 |
+| HOST-03 | 别名兼容 | ❌ | 需主机名变更历史；当前检查器不推断变更，人工核对 `aliases` |
 | LAY-01..04 | 分层 | ❌ | 结构判断，人工评审 |
 | ROL-01..05 | 角色 | ❌ | 需读清单与记录 |
 | MNT-01..04 | 维护 | ❌ | 节奏与记录，人工评审 |
