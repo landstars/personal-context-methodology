@@ -75,3 +75,11 @@ PASS: 预算 / 索引 / 提案 / 设备字段检查通过
 - 一致性：中英文 SPEC 的 36 个条款/检查码编号集合完全一致；`VERSION`、README、SPEC、检查器、验证记录均为 `0.3.0-beta`。
 - 发现：SPEC 附录 A 对 HOST-01 覆盖范围与 HOST-03 自动判定的描述超出检查器实现；已修正为「HOST-01 部分自动 / HOST-03 人工」，未改检查语义。
 - 回滚：`git checkout fa82742 -- SPEC.md SPEC.en.md docs/VALIDATION.md CHANGELOG.md reference/init.py`（基线提交 2026-12-07）。
+
+## 9. 2026-12-08 README 可发现性改造验证（台式·tzxst）
+
+- 目标词覆盖：中文 16/16、英文 16/16；同一组中文词在改造前 README 为 12/16（从 `git show fa82742:README.md` 取旧文本）。
+- 首屏覆盖：两份 README 各有 15/16 个目标词出现在前 40 行；唯一例外是文末关键词表里的「上下文工程 / context engineering」，属预期。
+- 结构检查：14 个章节内链锚点全部可解析；12 个文件链接全部存在；代码围栏成对。
+- 回归：`python conformance/run.py` 9/9；`python reference/check.py --root templates/lite` PASS。
+- 限制：GitHub 搜索索引与 AI 平台引用率未在改动前取快照，不能给出前后对比数值；以上为本地可验证的代理指标。

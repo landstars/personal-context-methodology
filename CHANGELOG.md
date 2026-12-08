@@ -55,3 +55,10 @@
 - 修正 SPEC 中英文附录 A：HOST-01 标注为部分自动（仅校验 `host_id` / `hostname` / `owner` / `status`），HOST-03 由自动改为人工评审；条款编号与检查语义不变。
 - `docs/VALIDATION.md` 追加已知边界与复核记录；`reference/init.py` 用法补 `--interactive`。
 - 剩余人工事项：GitHub 社交预览图需手动上传（见 `docs/release-notes/v0.3.0-beta.md`）。
+
+## README 可发现性改造（2026-12-08）
+
+- 中英文 README 同步：新增同义词行、3 句事实锚点、痛点→搜索词表、8 条 FAQ、检索关键词表；原章节顺延，补齐「适合 / 不适合」边界。
+- 只改文档，不动 `SPEC.md`、`VERSION`、`reference/`、`templates/`；条款编号与检查语义不变。
+- 验证：16 个中文与 16 个英文目标词全覆盖（中文旧版覆盖 12/16 → 新版 16/16）；章节锚点 14/14 有效、文件链接 12/12 存在；一致性用例 9/9、Lite 模板自检 PASS。
+- 未做：改动前未采集 GitHub 搜索快照，AI 平台引用率无直接可测指标；本地关键词覆盖与结构检查仅作代理指标。
